@@ -1,0 +1,1 @@
+If you experience any issues after installing freeRASP, please go through the following checklist to ensure you've done everything right.
