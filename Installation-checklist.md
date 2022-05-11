@@ -1,7 +1,7 @@
 # Installation checklist
 If you experience any issues after installing freeRASP, please go through the following checklist to ensure you've done everything right.
 
-### :ballot_box_with_check: You set all values correctly.
+### :ballot_box_with_check: You've set all values correctly.
 Double-check that you've set the correct values for all variables. Make sure you haven't made any typos or mistakes in the config file and that you've set up a valid email address for receiving Security Reports.
 
 ### :ballot_box_with_check: You've accepted the Elastic invitation.
