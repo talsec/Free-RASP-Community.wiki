@@ -1,6 +1,4 @@
-# Threat detection
-
-FreeRASP performs several security checks to detect potential threats to the application during its runtime. Each covers a particular attack vector, and the user can choose how to respond to the incidents. Possible options include killing the application, warning the user, fetching the details about the incident, or ignoring it entirely. 
+FreeRASP performs several security checks to detect potential threats to the application during its runtime. Each covers a particular attack vector, and users can choose how to respond to the incidents on their own. Users can implement an application to kill itself, send a warning, fetch the incident's details, or ignore it entirely.
 
 To help choose an appropriate response, we briefly explain the available checks. Please note that proper response depends heavily on application security requirements and  use cases.
 
@@ -16,7 +14,7 @@ onJailbreakDetected: () => print('Jailbreak detected')
 ```
 Rooting/jailbreaking is a technique of acquiring privileged control over the operating system of an Android/iOS device. While most users root their devices to overcome the limitations put on the devices by the manufacturers, it also enables those with malicious intent to abuse privileged access and steal sensitive information. Various OS checks are performed to detect a rooted device.
 
-**Recommended action:**  get info about the rooted device
+**Recommended action:**  get a warning about rooted device 
 
 ## Emulator detection
 
@@ -46,7 +44,7 @@ Hooking is a collection of techniques aimed at modifying the behavior of applica
 
 **Recommended action:** get info about the device and kill the application
 
-## Device tampering
+## App tampering
 
 **Android tampering**
 ```dart
@@ -58,7 +56,7 @@ onSignatureDetected: () => print('Signature detected')
 ```
 Applications can be easily extracted, altered, and repackaged. We use different checks, including verifying the signing certificate to prevent attackers from removing licenses or protections and simply resigning it.
 
-**Recommended action:**  get device information
+**Recommended action:**  kill the application
 
 ## Device binding detection
 
