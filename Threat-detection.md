@@ -58,6 +58,20 @@ Applications can be easily extracted, altered, and repackaged. We use different 
 
 **Recommended action:**  kill the application
 
+## Keystore/Keychain secure storage check
+
+**Android Keystore**
+```dart
+onHWBackedKeystoreDetected: () => print('Hw backed keystore'),
+```
+
+**iOS Secure Enclave**
+```dart
+onMissingSecureEnclaveDetected: () => print('Missing secure enclave detected')
+``` 
+
+The Secure Enclave and the Android Keystore system make it very difficult to decrypt sensitive data without physical access to the device. In that order, these keys need to be stored securely. FreeRASP checks if the keys reside inside secure hardware.
+
 ## Device binding detection
 
 **Android binding check**
@@ -66,9 +80,6 @@ onDeviceBinding: () => print('Device binding detected')
 ```
 
 **iOS binding methods**
-```dart
-onMissingSecureEnclaveDetected: () => print('Missing secure enclave detected')
-```
 ```dart
 onDeviceChangeDetected: () => print('Device change detected')
 ```
@@ -85,17 +96,37 @@ Device binding is attaching an application instance to a particular mobile devic
 ```dart
 onUntrustedInstallationDetected: () => print('Untrusted installation detected')
 ```
+
+**iOS installation check**
+```dart
+onUnofficialStoreDetected: () => print('Unofficial store')
+```
+Users can share a copy of the application on unofficial stores or various pirate forums. While some users download these copies to avoid paying for the product, they can include unknown and possibly dangerous modifications. Verifying an official installation consequently protects both the users and the owner.
+
+**Recommended action:**  get info about the device and kill the application
+
+## Detecting unofficial source
+
+**iOS source check**
+```dart
+onUntrustedSourceDetected: () => print('Untrusted source detected')
+```
 Users can share a copy of the application on unofficial stores or various pirate forums. While some users download these copies to avoid paying for the product, they can include unknown and possibly dangerous modifications. Verifying an official installation consequently protects both the users and the owner.
 
 **Recommended action:**  get info about the device and kill the application
 
 ## Device lock
-**iOS lock checks**
+**Android lock check**
 ```dart
-onPasscodeChangeDetected: () => print('Passcode change detected')
+onPasscodeSetDetected: () => print('Passcode set'),
 ```
+**iOS lock check**
 ```dart
 onPasscodeDetected: () => print('Passcode detected')
+```
+**Android/iOS method**
+```dart
+onPasscodeChangedDetected: () => print('Passcode change')
 ```
 Saving any sensitive data on a device without a lock makes them more prone to theft. With no user authentification device can be accessed and modified with minimal effort. freeRASP checks if the device is secured with any type of lock.
 
