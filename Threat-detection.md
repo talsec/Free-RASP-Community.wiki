@@ -105,16 +105,6 @@ Users can share a copy of the application on unofficial stores or various pirate
 
 **Recommended action:**  get info about the device and kill the application
 
-## Detecting unofficial source
-
-**iOS source check**
-```dart
-onUntrustedSourceDetected: () => print('Untrusted source detected')
-```
-Users can share a copy of the application on unofficial stores or various pirate forums. While some users download these copies to avoid paying for the product, they can include unknown and possibly dangerous modifications. Verifying an official installation consequently protects both the users and the owner.
-
-**Recommended action:**  get info about the device and kill the application
-
 ## Device lock
 **Android lock check**
 ```dart
