@@ -124,10 +124,6 @@ onPasscodeSetDetected: () => print('Passcode set'),
 ```dart
 onPasscodeDetected: () => print('Passcode detected')
 ```
-**Android/iOS method**
-```dart
-onPasscodeChangedDetected: () => print('Passcode change')
-```
 Saving any sensitive data on a device without a lock makes them more prone to theft. With no user authentification device can be accessed and modified with minimal effort. freeRASP checks if the device is secured with any type of lock.
 
 **Recommended action:**  get info about the unsecured device
