@@ -89,7 +89,6 @@ override fun onHardwareBackedKeystoreNotAvailableDetected() {
 case missingSecureEnclave
 
 //Flutter check
-onHWBackedKeystoreDetected: () => print('Hw backed keystore') //Android
 onMissingSecureEnclaveDetected: () => print('Missing secure enclave detected') //iOS
 ```
 
@@ -107,7 +106,7 @@ case deviceChange
 case deviceID
 
 //Flutter detection
-onDeviceBinding: () => print('Device binding detected') //Android
+onDeviceBindingDetected: () => print('Device binding detected') //Android
 onDeviceChangeDetected: () => print('Device change detected') //iOS
 onDeviceIdDetected: () => print('Device ID detected') //iOS
 ```
@@ -145,7 +144,6 @@ case passcode
 case passcodeChange
 
 //Flutter lock detection
-onPasscodeSetDetected: () => print('Passcode set') //Android
 onPasscodeDetected: () => print('Passcode detected') //iOS
 ```
 Saving any sensitive data on a device without a lock makes them more prone to theft. With no user authentification device can be accessed and modified with minimal effort. freeRASP checks if the device is secured with any type of lock.
