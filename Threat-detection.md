@@ -132,7 +132,7 @@ onUnofficialStoreDetected: () => print('Unofficial store') //iOS
 ```
 Users can share a copy of the application on unofficial stores or various pirate forums. While some users download these copies to avoid paying for the product, they can include unknown and possibly dangerous modifications. Verifying an official installation consequently protects both the users and the owner.
 
-This reaction is also triggered, if you install the application through alternative ways other than Google Play Store or Huawei App Gallery. If you want to define which applications can install the application, define its package name in the ** supportedAlternativeStores** parameter, e.g. **dev.firebase.appdistribution** in case of Firebase distribution.
+This reaction is also triggered, if you install the application through alternative ways other than Google Play Store or Huawei App Gallery. If you want to define which applications can install the application, define its package name in the **supportedAlternativeStores** parameter, e.g. **dev.firebase.appdistribution** in case of Firebase distribution.
 
 **Recommended action:**  get info about the device and kill the application
 
