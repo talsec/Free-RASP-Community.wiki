@@ -111,6 +111,7 @@ onDeviceChangeDetected: () => print('Device change detected') //iOS
 onDeviceIdDetected: () => print('Device ID detected') //iOS
 ```
 Device binding is attaching an application instance to a particular mobile device. It's used for user authentication by confirming that a user owns a trusted device. This method detects a transfer of an application instance to another device.
+
 The **deviceID** can be triggered after reinstallation of the application if there are none other applications from the same vendor installed.
 
 **Recommended action:**  get info about the device
@@ -130,6 +131,7 @@ onUntrustedInstallationDetected: () => print('Untrusted installation detected') 
 onUnofficialStoreDetected: () => print('Unofficial store') //iOS
 ```
 Users can share a copy of the application on unofficial stores or various pirate forums. While some users download these copies to avoid paying for the product, they can include unknown and possibly dangerous modifications. Verifying an official installation consequently protects both the users and the owner.
+
 This reaction is also triggered, if you install the application through alternative ways other than Google Play Store or Huawei App Gallery. If you want to define which applications can install the application, define its package name in the ** supportedAlternativeStores** parameter, e.g. **dev.firebase.appdistribution** in case of Firebase distribution.
 
 **Recommended action:**  get info about the device and kill the application
