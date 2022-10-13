@@ -11,6 +11,7 @@ You can do that in the following steps:
 
     Having a correct URL in `build.gradle`.
     ```
+    maven { url "https://developer.huawei.com/repo/" }
     maven { url "https://nexus3-public.monetplus.cz/repository/ahead-talsec-free-rasp" }
     ```
     Going over the values in `companion object`.
@@ -36,7 +37,6 @@ You can do that in the following steps:
     For **Flutter**, go over the configuration for Android, iOS or both:
     ```
     TalsecConfig config = TalsecConfig(
-      
       // For Android
       androidConfig: AndroidConfig(
         expectedPackageName: 'YOUR_PACKAGE_NAME',
@@ -73,13 +73,6 @@ You can do that in the following steps:
     ./Debug/TalsecRuntime.xcframework/
     ```
 3. Flutter and Android version require Computing the Signing certificate hash correctly and converting it to Base64 form. You should follow [this guide](https://github.com/talsec/Free-RASP-Android/wiki/Getting-your-signing-certificate-hash-of-app) on how to do that. If you are experiencing problems with hash conversion, use the approach outlined in [this thread](https://github.com/talsec/Free-RASP-Flutter/issues/14#issuecomment-1069069957).
-
-### :ballot_box_with_check: You've accepted the Elastic invitation.
-To access Security Reports, you need to confirm the invitation you received from Elastic. If you have not received an invitation mail, please contact us at [info@talsec.app](mailto:info@talsec.app).
-
-Invitation mail should have the following form.
-
-![Invitation email](https://raw.githubusercontent.com/talsec/Free-RASP-Community/master/visuals/email.PNG)
 
 ### :ballot_box_with_check: You are using the latest version.
 As the older versions of freeRASP may cause some issues, switching to the latest release is recommended. Furthermore, the current version includes essential fixes and additions. 
