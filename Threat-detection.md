@@ -41,8 +41,6 @@ onSimulatorDetected: () => print('simulator') // iOS
 ```
 Running an application inside an emulator/simulator allows an attacker to hook or trace program execution. For applications running inside an emulator, it is easy to inspect the system's state, reset it to a saved image, or monitor how the app operates. Keep in mind that not every emulator/simulator usage means an ongoing potential threat for the application.
 
-Talsec provides real-time emulator/simulator detection, which increases the difficulty of running the application in a compromised environment.
-
 **Recommended action:** Notify users that their device is insecure and log the event on your BE. Some of the applications (mostly banking) are even killed upon this incident.
 
 ## Hook detection
@@ -79,7 +77,9 @@ case signature
 onTamperDetected: () => print('tamper') // Android
 onSignatureDetected: () => print('signature') // iOS
 ```
-Every application can be easily modified and then resigned by an attacker. This process is known as application repackaging. There may be many reasons for application repackaging, whether it's adding new code, removing app protections, or bypassing app licensing. A modified/tampered application is often distributed using third-party stores or other side channels. Talsec uses various checks to detect whether the application was tampered (e.g., changed package name, signing hash).
+Every application can be easily modified and then resigned by an attacker. This process is known as application repackaging. There may be many reasons for application repackaging, whether it's adding new code, removing app protections, or bypassing app licensing. A modified/tampered application is often distributed using third-party stores or other side channels. 
+
+Talsec uses various checks to detect whether the application was tampered (e.g., changed package name, signing hash).
 
 Make sure, that you have integrated Talsec correctly (e.g., signing certificate hash), otherwise this check might be triggered very often.
 
