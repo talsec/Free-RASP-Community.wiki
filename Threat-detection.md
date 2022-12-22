@@ -138,7 +138,7 @@ onDeviceBindingDetected: () => print('device binding') // Android
 onDeviceChangeDetected: () => print('device binding') // iOS
 onDeviceIdDetected: () => print('device id changed') // iOS
 ```
-Device binding is attaching an application instance to a particular mobile device. It's used for user authentication by confirming that a user owns a trusted device. This method detects a transfer of an application instance to another device.
+Device binding is attaching an application instance to a particular mobile device. This method detects a transfer of an application instance to another device. Keep in mind that this doesn't necessarily mean an ongoing potential threat for the application. It can be a simple app transfer from an old device to a new one.
 
 The **deviceID** detects, whether the device identifier has been changed. It can be triggered after reinstallation of the application if there are none other applications from the same vendor installed.
 
