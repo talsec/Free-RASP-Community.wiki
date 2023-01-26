@@ -15,6 +15,15 @@ case jailbreak
 // Flutter root and jailbreak detection
 onRootDetected: () => print('root') // Android
 onJailbreakDetected: () => print('jailbreak') // iOS
+
+// Cordova and React Native root and jailbreak detection
+case "privilegedAccess":
+    // Place your reaction here
+    break;
+
+'privilegedAccess': () => {
+    // Place your reaction here
+}
 ```
 Rooting/jailbreaking is a technique of acquiring privileged control over the operating system of an Android/iOS device. While most users root their devices to overcome the limitations put on the devices by the manufacturers, it also enables those with malicious intent to abuse privileged access and steal sensitive information. Many different attack vectors require privileged access to be performed. Tools such as Magisk or Shadow can hide the privileged access and are often used by attackers. 
 
@@ -38,6 +47,15 @@ case simulator
 // Flutter checks
 onEmulatorDetected: () => print('emulator') // Android
 onSimulatorDetected: () => print('simulator') // iOS
+
+// Cordova and React Native checks
+case "simulator":
+    // Place your reaction here
+    break;
+
+'simulator': () => {
+    // Place your reaction here
+}
 ```
 Running an application inside an emulator/simulator allows an attacker to hook or trace program execution. For applications running inside an emulator, it is easy to inspect the system's state, reset it to a saved image, or monitor how the app operates. Keep in mind that not every emulator/simulator usage means an ongoing potential threat for the application.
 
@@ -57,6 +75,15 @@ case runtimeManipulation
 // Flutter detections
 onHookDetected: () => print('hook') // Android
 onRuntimeManipulationDetected: () => print('runtime manipulation') // iOS
+
+// Cordova and React Native checks
+case "hooks":
+    // Place your reaction here
+    break;
+
+'hooks': () => {
+    // Place your reaction here
+}
 ```
 The application can be analysed or modified even though its source code has not been changed, applying a technique known as hooking. This technique can be used to intercept system or application calls and then modify them. An attacker can exploit this by inserting new (often malicious) code or by altering existing one to obtain personal client data. The most well-known hooking frameworks are Frida, Xposed, or Cydia Substrate.
 
@@ -76,6 +103,15 @@ case signature
 // Flutter tamper
 onTamperDetected: () => print('tamper') // Android
 onSignatureDetected: () => print('signature') // iOS
+
+// Cordova and React Native checks
+case "appIntegrity":
+    // Place your reaction here
+    break;
+
+'appIntegrity': () => {
+    // Place your reaction here
+}
 ```
 Every application can be easily modified and then resigned by an attacker. This process is known as application repackaging. There may be many reasons for application repackaging, whether it's adding new code, removing app protections, or bypassing app licensing. A modified/tampered application is often distributed using third-party stores or other side channels. 
 
@@ -95,8 +131,17 @@ override fun onDebuggerDetected() {
 // iOS debugger detection
 case debugger
 
-// FLutter
+// Flutter
 onDebuggerDetected: () => print('debugger') // both platforms
+
+// Cordova and React Native checks
+case "debug":
+    // Place your reaction here 
+    break;
+
+'debug': () => {
+    // Place your reaction here 
+}
 ```
 While most developers use debuggers to trace the flow of their program during its execution same tool can be attached to an application in an attempt to reverse engineer, check memory values, and steal confidential information. This method looks for specific flags to determine whether the debugger is active and offers the option to disable it.
 
@@ -115,6 +160,15 @@ case unofficialStore
 // Flutter detection
 onUntrustedInstallationDetected: () => print('untrusted install') // Android
 onUnofficialStoreDetected: () => print('unofficial store') // iOS
+
+// Cordova and React Native checks
+case "unofficialStore":
+    // Place your reaction here 
+    break;
+
+'unofficialStore': () => {
+    // Place your reaction here
+}
 ```
 Users can share a copy of the application on unofficial stores or various pirate forums. While some users download these copies to avoid paying for the product, they can include unknown and possibly dangerous modifications. Verifying an official installation consequently protects both the users and the owner.
 
@@ -137,8 +191,25 @@ case deviceID
 onDeviceBindingDetected: () => print('device binding') // Android
 onDeviceChangeDetected: () => print('device binding') // iOS
 onDeviceIdDetected: () => print('device id changed') // iOS
+
+// Cordova and React Native checks
+case "device binding":
+    // Place your reaction here
+    break;
+
+'device binding': () => {
+    // Place your reaction here
+}
+
+case "deviceID": // iOS only
+    // Place your reaction here 
+    break;
+
+'deviceID': () => { // iOS only
+    // Place your reaction here 
+}
 ```
-Device binding is attaching an application instance to a particular mobile device. This method detects a transfer of an application instance to another device. Keep in mind that this doesn't necessarily mean an ongoing potential threat for the application. It can be a simple app transfer from an old device to a new one.
+Device binding is attaching an application instance to a particular mobile device. This method detects a transfer of an application instance to another device. A new install of the application (e.g. in case of buying a new device and transfer the apps) is not detected.
 
 The **deviceID** detects, whether the device identifier has been changed. It can be triggered after reinstallation of the application if there are none other applications from the same vendor installed.
 
@@ -157,6 +228,15 @@ case missingSecureEnclave
 
 // Flutter check
 onMissingSecureEnclaveDetected: () => print('secure enclave') // iOS
+
+// Cordova and React Native checks
+case "missingSecureEnclave": // iOS only
+    // Place your reaction here
+    break;
+
+'missingSecureEnclave': () => { // iOS only
+    // Place your reaction here
+}
 ```
 
 The Secure Enclave and the Android Keystore system make it very difficult to decrypt sensitive data without physical access to the device. In that order, these keys need to be stored securely. freeRASP checks if the keys reside inside secure hardware.
@@ -175,6 +255,15 @@ case passcode
 
 // Flutter lock detection
 onPasscodeDetected: () => print('passcode') // iOS
+
+// Cordova and React Native checks
+case "passcode": // iOS only
+    // Place your reaction here
+    break;
+
+'passcode': () => { // iOS only
+    // Place your reaction here
+}
 ```
 Saving any sensitive data on a device without a lock makes them more prone to theft. With no user authentification device can be accessed and modified with minimal effort. freeRASP checks if the device is secured with any type of lock.
 
