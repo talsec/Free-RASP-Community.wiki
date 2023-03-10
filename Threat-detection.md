@@ -16,11 +16,12 @@ case jailbreak
 onRootDetected: () => print('root') // Android
 onJailbreakDetected: () => print('jailbreak') // iOS
 
-// Cordova and React Native root and jailbreak detection
+// Cordova root and jailbreak detection
 case "privilegedAccess":
     // Place your reaction here
     break;
 
+// React Native root and jailbreak detection
 'privilegedAccess': () => {
     // Place your reaction here
 }
@@ -48,11 +49,12 @@ case simulator
 onEmulatorDetected: () => print('emulator') // Android
 onSimulatorDetected: () => print('simulator') // iOS
 
-// Cordova and React Native checks
+// Cordova emulator and simulator detection
 case "simulator":
     // Place your reaction here
     break;
 
+// React Native emulator and simulator detection
 'simulator': () => {
     // Place your reaction here
 }
@@ -76,11 +78,12 @@ case runtimeManipulation
 onHookDetected: () => print('hook') // Android
 onRuntimeManipulationDetected: () => print('runtime manipulation') // iOS
 
-// Cordova and React Native checks
+// Cordova hook and runtime manipulation detection
 case "hooks":
     // Place your reaction here
     break;
 
+// React Native hook and runtime manipulation detection
 'hooks': () => {
     // Place your reaction here
 }
@@ -104,11 +107,12 @@ case signature
 onTamperDetected: () => print('tamper') // Android
 onSignatureDetected: () => print('signature') // iOS
 
-// Cordova and React Native checks
+// Cordova tampering and signature detection
 case "appIntegrity":
     // Place your reaction here
     break;
 
+// React Native tampering and signature detection
 'appIntegrity': () => {
     // Place your reaction here
 }
@@ -134,11 +138,12 @@ case debugger
 // Flutter
 onDebuggerDetected: () => print('debugger') // both platforms
 
-// Cordova and React Native checks
+// Cordova
 case "debug":
     // Place your reaction here 
     break;
 
+// React Native
 'debug': () => {
     // Place your reaction here 
 }
@@ -161,11 +166,12 @@ case unofficialStore
 onUntrustedInstallationDetected: () => print('untrusted install') // Android
 onUnofficialStoreDetected: () => print('unofficial store') // iOS
 
-// Cordova and React Native checks
+// Cordova untrusted installation source and unofficial store detection
 case "unofficialStore":
     // Place your reaction here 
     break;
 
+// React Native untrusted installation source and unofficial store detection
 'unofficialStore': () => {
     // Place your reaction here
 }
@@ -192,19 +198,24 @@ onDeviceBindingDetected: () => print('device binding') // Android
 onDeviceChangeDetected: () => print('device binding') // iOS
 onDeviceIdDetected: () => print('device id changed') // iOS
 
-// Cordova and React Native checks
+// Cordova 
+// device binding and device change detection
 case "device binding":
     // Place your reaction here
     break;
 
-'device binding': () => {
-    // Place your reaction here
-}
-
+// device ID 
 case "deviceID": // iOS only
     // Place your reaction here 
     break;
 
+// React Native 
+// device binding and device change detection
+'device binding': () => {
+    // Place your reaction here
+}
+
+// deviceID
 'deviceID': () => { // iOS only
     // Place your reaction here 
 }
@@ -215,7 +226,7 @@ The **deviceID** detects, whether the device identifier has been changed. It can
 
 **Recommended action:** Log the event on your BE and react to it if you need to have an instance attached to a particular mobile device (e.g., activation scenarios), otherwise ignore it.
 
-## Keystore/Keychain secure storage check
+## Secure Hardware detection _(Keystore/Keychain secure storage check)_
 
 ```dart
 // Android Keystore
@@ -229,12 +240,13 @@ case missingSecureEnclave
 // Flutter check
 onMissingSecureEnclaveDetected: () => print('secure enclave') // iOS
 
-// Cordova and React Native checks
+// Cordova check
 case "missingSecureEnclave": // iOS only
     // Place your reaction here
     break;
 
-'missingSecureEnclave': () => { // iOS only
+// React Native HW backed keystore not available and missing secure enclave detection
+'secureHardwareNotAvailable': () => {
     // Place your reaction here
 }
 ```
@@ -243,7 +255,7 @@ The Secure Enclave and the Android Keystore system make it very difficult to dec
 
 **Recommended action:** Ignore the callback or log the event to your BE.
 
-## Device lock
+## Passcode
 ```dart
 // Android lock check
 override fun onUnlockedDeviceDetected() {
@@ -256,15 +268,16 @@ case passcode
 // Flutter lock detection
 onPasscodeDetected: () => print('passcode') // iOS
 
-// Cordova and React Native checks
+// Cordova lock detection
 case "passcode": // iOS only
     // Place your reaction here
     break;
 
-'passcode': () => { // iOS only
+// React Native unlocked device and passcode detection
+'passcode': () => {
     // Place your reaction here
 }
 ```
-Saving any sensitive data on a device without a lock makes them more prone to theft. With no user authentification device can be accessed and modified with minimal effort. freeRASP checks if the device is secured with any type of lock.
+Saving any sensitive data on a device without a lock / passcode makes them more prone to theft. With no user authentification device can be accessed and modified with minimal effort. freeRASP checks if the device is secured with any type of lock.
 
 **Recommended action:** Log the event on your BE or react to it if you need users to have a screen lock set up, otherwise ignore it.
