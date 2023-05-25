@@ -13,8 +13,7 @@ override fun onRootDetected() {
 case jailbreak
 
 // Flutter root and jailbreak detection
-onRootDetected: () => print('root') // Android
-onJailbreakDetected: () => print('jailbreak') // iOS
+onPrivilegedAccess: () => print("Privileged access")
 
 // Cordova root and jailbreak detection
 case "privilegedAccess":
@@ -22,7 +21,7 @@ case "privilegedAccess":
     break;
 
 // React Native root and jailbreak detection
-'privilegedAccess': () => {
+privilegedAccess: () => {
     // Place your reaction here
 }
 ```
@@ -45,9 +44,8 @@ override fun onEmulatorDetected() {
 // iOS simulator detection
 case simulator
 
-// Flutter checks
-onEmulatorDetected: () => print('emulator') // Android
-onSimulatorDetected: () => print('simulator') // iOS
+// Flutter emulator and simulator detection
+onSimulator: () => print("Simulator")
 
 // Cordova emulator and simulator detection
 case "simulator":
@@ -55,7 +53,7 @@ case "simulator":
     break;
 
 // React Native emulator and simulator detection
-'simulator': () => {
+simulator: () => {
     // Place your reaction here
 }
 ```
@@ -74,9 +72,8 @@ override fun onHookDetected() {
 // iOS hook detection
 case runtimeManipulation
 
-// Flutter detections
-onHookDetected: () => print('hook') // Android
-onRuntimeManipulationDetected: () => print('runtime manipulation') // iOS
+// Flutter hook and runtime manipulation detection
+onHooks: () => print("Hooks")
 
 // Cordova hook and runtime manipulation detection
 case "hooks":
@@ -84,7 +81,7 @@ case "hooks":
     break;
 
 // React Native hook and runtime manipulation detection
-'hooks': () => {
+hooks: () => {
     // Place your reaction here
 }
 ```
@@ -100,12 +97,11 @@ override fun onTamperDetected() {
     TODO("Not yet implemented")
 }
 
-// iOS tampering
+// iOS signature
 case signature
 
-// Flutter tamper
-onTamperDetected: () => print('tamper') // Android
-onSignatureDetected: () => print('signature') // iOS
+// Flutter tampering and signature detection
+onAppIntegrity: () => print("App integrity")
 
 // Cordova tampering and signature detection
 case "appIntegrity":
@@ -113,7 +109,7 @@ case "appIntegrity":
     break;
 
 // React Native tampering and signature detection
-'appIntegrity': () => {
+appIntegrity: () => {
     // Place your reaction here
 }
 ```
@@ -136,7 +132,7 @@ override fun onDebuggerDetected() {
 case debugger
 
 // Flutter
-onDebuggerDetected: () => print('debugger') // both platforms
+onDebug: () => print("Debugging")
 
 // Cordova
 case "debug":
@@ -144,7 +140,7 @@ case "debug":
     break;
 
 // React Native
-'debug': () => {
+debug: () => {
     // Place your reaction here 
 }
 ```
@@ -162,9 +158,8 @@ override fun onUntrustedInstallationSourceDetected() {
 // iOS installation check
 case unofficialStore
 
-// Flutter detection
-onUntrustedInstallationDetected: () => print('untrusted install') // Android
-onUnofficialStoreDetected: () => print('unofficial store') // iOS
+// Flutter untrusted installation source and unofficial store detection
+onUnofficialStore: () => print("Unofficial store")
 
 // Cordova untrusted installation source and unofficial store detection
 case "unofficialStore":
@@ -172,7 +167,7 @@ case "unofficialStore":
     break;
 
 // React Native untrusted installation source and unofficial store detection
-'unofficialStore': () => {
+unofficialStore: () => {
     // Place your reaction here
 }
 ```
@@ -193,30 +188,32 @@ override fun onDeviceBindingDetected() {
 case deviceChange
 case deviceID
 
-// Flutter detection
-onDeviceBindingDetected: () => print('device binding') // Android
-onDeviceChangeDetected: () => print('device binding') // iOS
-onDeviceIdDetected: () => print('device id changed') // iOS
+// Flutter 
+// device binding and device change detection
+onDeviceBinding: () => print("Device binding")
+
+// device ID 
+onDeviceID: () => print("Device ID")  // iOS only
 
 // Cordova 
 // device binding and device change detection
-case "device binding":
+case "deviceBinding":
     // Place your reaction here
     break;
 
 // device ID 
-case "deviceID": // iOS only
+case "deviceID":  // iOS only
     // Place your reaction here 
     break;
 
 // React Native 
 // device binding and device change detection
-'device binding': () => {
+deviceBinding: () => {
     // Place your reaction here
 }
 
 // deviceID
-'deviceID': () => { // iOS only
+deviceID: () => {  // iOS only
     // Place your reaction here 
 }
 ```
@@ -237,16 +234,16 @@ override fun onHardwareBackedKeystoreNotAvailableDetected() {
 // iOS Secure Enclave
 case missingSecureEnclave
 
-// Flutter check
-onMissingSecureEnclaveDetected: () => print('secure enclave') // iOS
+// Flutter HW backed keystore not available and missing secure enclave detection
+onSecureHardwareNotAvailable: () => print("Secure hardware not available")
 
-// Cordova check
-case "missingSecureEnclave": // iOS only
+// Cordova HW backed keystore not available and missing secure enclave detection
+case "secureHardwareNotAvailable":
     // Place your reaction here
     break;
 
 // React Native HW backed keystore not available and missing secure enclave detection
-'secureHardwareNotAvailable': () => {
+secureHardwareNotAvailable: () => {
     // Place your reaction here
 }
 ```
@@ -265,16 +262,16 @@ override fun onUnlockedDeviceDetected() {
 // iOS lock check
 case passcode
 
-// Flutter lock detection
-onPasscodeDetected: () => print('passcode') // iOS
+// Flutter unlocked device and passcode detection
+onPasscode: () => print("Passcode not set")
 
-// Cordova lock detection
-case "passcode": // iOS only
+// Cordova unlocked device and passcode detection
+case "passcode": 
     // Place your reaction here
     break;
 
 // React Native unlocked device and passcode detection
-'passcode': () => {
+passcode: () => {
     // Place your reaction here
 }
 ```
