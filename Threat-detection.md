@@ -223,6 +223,33 @@ The **deviceID** detects, whether the device identifier has been changed. It can
 
 **Recommended action:** Log the event on your BE and react to it if you need to have an instance attached to a particular mobile device (e.g., activation scenarios), otherwise ignore it.
 
+## Missing obfuscation detection _(Android devices only)_
+
+```dart
+// Android
+override fun onObfuscationIssuesDetected() {
+    TODO("Not yet implemented")
+}
+
+// Flutter
+onObfuscationIssues: () => print("Obfuscation issues")
+
+// Cordova
+case 'obfuscationIssues': // Android only
+    // TODO place your reaction here
+    break;
+
+// React Native
+obfuscationIssues: () => {
+    // Place your reaction here
+},
+```
+The freeRASP SDK contains public API, so the integration process is as simple as possible. Unfortunately, this public API also creates opportunities for the attacker to interrupt freeRASP SDK operations or modify the custom code in threat callbacks. All internal freeRASP classes are already obfuscated, so it is simple to distinguish freeRASP sources from the rest of the application code during the static analysis. In order for freeRASP to be as effective as possible, it is highly recommended to apply obfuscation to the final package/application, making the public API more difficult to find and also to make it partially randomized for each application so it cannot be automatically abused by generic hooking scripts. 
+
+Please follow the integration guide of your platform for more information about how to obfuscate the app.
+
+**Recommended action:** Use this check during development process to ensure that the app is obfuscated. Set to ignore for production.
+
 ## Secure Hardware detection _(Keystore/Keychain secure storage check)_
 
 ```dart
