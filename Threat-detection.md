@@ -248,7 +248,7 @@ The freeRASP SDK contains public API, so the integration process is as simple as
 
 Please follow the integration guide of your platform for more information about how to obfuscate the app.
 
-**Recommended action:** Use this check during development process to ensure that the app is obfuscated. Set to ignore for production.
+**Recommended action:** Use this check during the development process to ensure that the app is obfuscated.
 
 ## Secure Hardware detection _(Keystore/Keychain secure storage check)_
 
