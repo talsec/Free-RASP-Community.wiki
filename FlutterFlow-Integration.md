@@ -1,10 +1,10 @@
 This page provides you all necessary information about freeRASP integration for [FlutterFlow](https://flutterflow.io/). Please read it carefully. If you have question, don't hesitate to [open an issue](https://github.com/talsec/Free-RASP-Flutter/issues/new/choose).
 
-# Implementing freeRASP
+# Integrating freeRASP
 
 In this section, you will implement the imported freeRASP action.
 
-1. Navigate to the UI Builder.
+1. Navigate to the **UI Builder**.
 2. On the right panel, click on **Actions**.
 3. In the **Action Flow Editor** box, click **Open**.
 4. In the newly opened window, click on **On Page Load** at the top.
@@ -12,22 +12,20 @@ In this section, you will implement the imported freeRASP action.
 6. On the left panel, search for the **runRASP** action.
 7. Select the **runRASP** action.
 
-> ℹ️ In the **Set Function Arguments** section, you will find the configuration and several "onX" arguments. We will discuss these in the upcoming subsections.
-
-8. Once you have provided the necessary configuration and callbacks, you can close the Action Flow Editor.
+> ℹ️ In the **Set Function Arguments** section, you will find the configuration related arguments and several "onX" arguments. We will discuss these in the upcoming subsection.
 
 ## Providing configuration
 
 freeRASP action requires several arguments to be filled to function. Some data are related to specific platform.
 
-> 💡 If you are developing the application exclusively for one platform, you can omit the configuration part related to the other platform.
-
-If you don't want to provide configuration to unrelated platform, provide empty string:
+If you are developing the application exclusively for one platform, you can omit the configuration part related to the other platform. If you don't want to provide configuration to unrelated platform, provide empty string:
 
 1. Click orange button next to Value label
 2. Scroll down to **Constants**
 3. Click **Constant** to expand dropdown menu
 4. Select **Empty String**
+
+## Configuration parameters
 
 ### watcherMail 
 
@@ -35,7 +33,14 @@ watcherMail is an email address designated for receiving [security reports](#sec
 
 ### isProd 
 
-isProd is a boolean flag that determines whether the freeRASP is in [dev or release version](#dev-vs-release-version).
+isProd is a boolean flag that determines whether the freeRASP is in dev or release version.
+
+The Dev version of freeRASP is utilized during the development phase. It serves the purpose of segregating development and production data, as well as disabling certain checks that are not applicable during the development process. These checks include:
+
+- Emulator usage (onSimulator)
+- Debugging (onDebug)
+- Signing (onAppIntegrity)
+- Unofficial store (onUnofficialStore)
 
 ### [Android] packageName
 
@@ -81,9 +86,9 @@ You can find your teamId on Apple Developer portal:
 3. Scroll down to the **Membership details** section.
 4. Look for the line labeled "Team ID" - the value of your teamId will be displayed there.
 
-## Providing callbacks
+## Handling threats
 
-The freeRASP action offers multiple callbacks. A callback is an [Action](https://docs.flutterflow.io/actions/actions) that gets triggered when a threat is detected.
+The freeRASP action offers multiple callbacks for handling threats. A callback is an [Action](https://docs.flutterflow.io/actions/actions) that gets triggered when a threat is detected.
 
 To implement callback:
 
@@ -92,14 +97,7 @@ To implement callback:
 3. In the Action Flow Editor box, click on **Open**.
 4. Implement your reaction.
 
-# Dev vs Release version
-
-The Dev version of freeRASP is utilized during the development phase. It serves the purpose of segregating development and production data, as well as disabling certain checks that are not applicable during the development process. These checks include:
-
-- Emulator usage (onSimulator)
-- Debugging (onDebug)
-- Signing (onAppIntegrity)
-- Unofficial store (onUnofficialStore)
+Visit our [GitHub Wiki Page | Threat Detection](https://github.com/talsec/Free-RASP-Community/wiki/Threat-detection) to learn more details about the performed checks and their importance for app security.
 
 # Security Report
 
@@ -108,6 +106,15 @@ The Security Report is a weekly summary describing the application's security st
 The report provides a quick overview of the security incidents, their dynamics, app integrity, and reverse engineering attempts. It contains info about the security of devices, such as OS version or the ratio of devices with screen locks and biometrics. Each visualization also comes with a concise explanation. 
 
 ![Example of security report](https://raw.githubusercontent.com/talsec/Free-RASP-Community/master/visuals/dashboard.png) 
+
+# User Data Policies
+See the generic info about freeRASP data collection [here](https://github.com/talsec/Free-RASP-Community/tree/master#data-collection-processing-and-gdpr-compliance).
+
+Google Play [requires](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en) all app publishers to declare how they collect and handle user data for the apps they publish on Google Play. They should inform users properly of the data collected by the apps and how the data is shared and processed. Therefore, Google will reject the apps which do not comply with the policy.
+
+Apple has a [similar approach](https://developer.apple.com/app-store/app-privacy-details/) and specifies the types of collected data.
+
+You should also visit our [Android](https://github.com/talsec/Free-RASP-Android/) and [iOS](https://github.com/talsec/Free-RASP-iOS/) submodules to learn more about their respective data policies.
 
 # Limitations
 
@@ -140,4 +147,19 @@ To overcome these limitations, we recommend following these steps:
 2. Manually raise the SDK level in the `build.gradle` file to 23.
 3. Deploy application using Google Play Console.
 
-For instructions on how to raise the minimal SDK level, refer to the [freeRASP README.md | Android Setup](https://github.com/talsec/Free-RASP-Flutter#android-setup)
+#### Raising SDK version
+
+1. From root of your project, go to android > app > build.gradle
+2. In defaultConfig update minSdkVersion to at least 23 (Android 6.0) or higher
+
+```groovy
+android {
+...
+defaultConfig {
+    ...
+    minSdkVersion 23
+    ...
+    }
+...
+}
+```
