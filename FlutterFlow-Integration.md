@@ -12,7 +12,7 @@ In this section, you will implement the imported freeRASP action.
 6. On the left panel, search for the **runRASP** action.
 7. Select the **runRASP** action.
 
-> ℹ️ In the **Set Function Arguments** section, you will find the configuration related arguments and several "onX" arguments. We will discuss these in the upcoming subsection.
+> ℹ️ In the **Set Function Arguments** section, you will find the configuration related arguments and several "onX" arguments. More about reactions in **[Handling threats](#handling-threats)** section.
 
 ## Providing configuration
 
@@ -35,7 +35,7 @@ watcherMail is an email address designated for receiving [security reports](#sec
 
 isProd is a boolean flag that determines whether the freeRASP is in dev or release version.
 
-The Dev version of freeRASP is utilized during the development phase. It serves the purpose of segregating development and production data, as well as disabling certain checks that are not applicable during the development process. These checks include:
+The Dev version of freeRASP is intended for usage during the development phase. It serves the purpose of segregating development and production data, as well as disabling certain checks that are not applicable during the development process. These checks include:
 
 - Emulator usage (onSimulator)
 - Debugging (onDebug)
@@ -126,7 +126,7 @@ freeRASP for Flutter allows you to define multiple values for:
 - Supported app store
 - Bundle ID
   
-Due to FlutterFlow's limitations, the current implementation of freeRASP for FlutterFlow only allows you to specify a single value for each of these attributes.
+Due to FlutterFlow's limitations, the current implementation of freeRASP for FlutterFlow only allows you to specify a single value for each of these attributes. If want to provide more values, you can download the code and adjust those parameters manually (see [freeRASP for Flutter | README.md](https://github.com/talsec/Free-RASP-Flutter#step-2-setup-the-configuration-for-your-app))
 
 ### Mobile support only
 
