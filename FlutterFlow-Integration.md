@@ -1,26 +1,26 @@
-This page provides you all necessary information about freeRASP integration for [FlutterFlow](https://flutterflow.io/). Please read it carefully. If you have question, don't hesitate to [open an issue](https://github.com/talsec/Free-RASP-Flutter/issues/new/choose).
+This page provides you all necessary information about [freeRASP integration](https://app.flutterflow.io/marketplace/item/hzraZYKu5ozPHaa06nDH) for [FlutterFlow](https://flutterflow.io/). Please read it carefully. If you have question, don't hesitate to [open an issue](https://github.com/talsec/Free-RASP-Flutter/issues/new/choose).
 
 # Integrating freeRASP
 
-In this section, you will implement the imported freeRASP action.
+In this section, you will implement the imported freeRASP Action.
 
-1. Navigate to the **UI Builder**.
+1. On your app's initial page, navigate to the **UI Builder**.
 2. On the right panel, click on **Actions**.
 3. In the **Action Flow Editor** box, click **Open**.
 4. In the newly opened window, click on **On Page Load** at the top.
-5. Click **Add Action** (or **+** and then **Add Action**, if you already have an action).
-6. On the left panel, search for the **runRASP** action.
-7. Select the **runRASP** action.
+5. Click **Add Action** (or **+** and then **Add Action**, if you already have an Action).
+6. On the right panel, search for the **runRASP** Custom Action.
+7. Select the **runRASP** Action.
 
 > ℹ️ In the **Set Function Arguments** section, you will find the configuration related arguments and several "onX" arguments. More about reactions in **[Handling threats](#handling-threats)** section.
 
 ## Providing configuration
 
-freeRASP action requires several arguments to be filled to function. Some data are related to specific platform.
+The freeRASP Action requires several arguments to be filled to function. Some data are related to specific platforms.
 
-If you are developing the application exclusively for one platform, you can omit the configuration part related to the other platform. If you don't want to provide configuration to unrelated platform, provide empty string:
+If you are developing the application exclusively for one platform, you can omit the configuration part related to the other platform. If you don't want to provide configuration to unrelated platform, provide an empty string:
 
-1. Click orange button next to Value label
+1. Click orange variable icon next to Value label
 2. Scroll down to **Constants**
 3. Click **Constant** to expand dropdown menu
 4. Select **Empty String**
@@ -29,24 +29,24 @@ If you are developing the application exclusively for one platform, you can omit
 
 ### watcherMail 
 
-watcherMail is an email address designated for receiving [security reports](#security-report). Ensure that the email address follows the strict `name@domain.com` format.
+`watcherMail` is an email address designated for receiving [security reports](#security-report). Ensure that the email address follows the strict `name@domain.com` format.
 
 ### isProd 
 
-isProd is a boolean flag that determines whether the freeRASP is in dev or release version.
+`isProd` is a boolean flag that determines whether the freeRASP integration is in dev or release version.
 
 The Dev version of freeRASP is intended for usage during the development phase. It serves the purpose of segregating development and production data, as well as disabling certain checks that are not applicable during the development process. These checks include:
 
-- Emulator usage (onSimulator)
-- Debugging (onDebug)
-- Signing (onAppIntegrity)
-- Unofficial store (onUnofficialStore)
+- Emulator usage (`onSimulator`)
+- Debugging (`onDebug`)
+- Signing (`onAppIntegrity`)
+- Unofficial store (`onUnofficialStore`)
 
 ### [Android] packageName
 
-packageName is a unique identifier for your Android application.
+`packageName`` is a unique identifier for your Android application.
 
-You can find packageName value for your application in FlutterFlow settings:
+You can find `packageName`` value for your application in FlutterFlow settings:
 
 1. Navigate to **Settings and Integrations**.
 2. Locate and select **App Details**.
@@ -56,7 +56,7 @@ You can find packageName value for your application in FlutterFlow settings:
 
 ### [Android] signingCertHash
 
-signingCertHash is a hash of the certificate of the key which was used to sign the application.
+`signingCertHash` is a hash of the certificate of the key which was used to sign the application.
 
 ⚠️ **Value of hash must be encoded in Base64 form.** ⚠️
 
@@ -64,22 +64,22 @@ More about signing hash and how to obtain it: [GitHub Wiki Page | Getting Signin
 
 ### [Android] supportedStore *(optional)*
 
-supportedStore is a third-party app store to which your application is uploaded. By including this store, freeRASP considers it as trusted source.
+`supportedStore` is a third-party app store to which your application is uploaded. By including this store, freeRASP considers it as trusted source.
 
-To add store, you add package name of store to the list.
+To add a store, add the package name of the store to the `supportedStore` list.
 
 > 💡 Google Play store and Huawei AppGallery are supported out of the box. You don't need to add them.
 
 ### [iOS] bundleId
 
-bundleId is a unique identifier for your iOS application.
+`bundleId` is a unique identifier for your iOS application.
 
-More about bundle ID and how to obtain one: [FlutterFlow Documentation | App Deployment](https://docs.flutterflow.io/settings-and-integrations/app-settings/mobile-deployment/app-store-deployment-with-codemagic#1.-create-a-bundle-identifier)
+More about bundle ID and how to obtain one: [FlutterFlow Documentation | App Deployment](https://docs.flutterflow.io/settings-and-integrations/app-settings/mobile-deployment/app-store-deployment-with-codemagic#1.-create-a-bundle-identifier).
 ### [iOS] teamId
 
-teamId is a unique identifier assigned to a development team enrolled in the Apple Developer Program.
+`teamId` is a unique identifier assigned to a development team enrolled in the Apple Developer Program.
 
-You can find your teamId on Apple Developer portal:
+You can find your `teamId` on the Apple Developer portal:
 
 1. Go to the website: https://developer.apple.com/account.
 2. Log in using the account that is used to sign and release your app.
@@ -88,7 +88,7 @@ You can find your teamId on Apple Developer portal:
 
 ## Handling threats
 
-The freeRASP action offers multiple callbacks for handling threats. A callback is an [Action](https://docs.flutterflow.io/actions/actions) that gets triggered when a threat is detected.
+The freeRASP Action offers multiple callbacks for handling threats. A callback is an [Action](https://docs.flutterflow.io/actions/actions) that gets triggered when a threat is detected.
 
 To implement callback:
 
@@ -108,7 +108,7 @@ The report provides a quick overview of the security incidents, their dynamics, 
 ![Example of security report](https://raw.githubusercontent.com/talsec/Free-RASP-Community/master/visuals/dashboard.png) 
 
 # User Data Policies
-See the generic info about freeRASP data collection [here](https://github.com/talsec/Free-RASP-Community/tree/master#data-collection-processing-and-gdpr-compliance).
+See the generic information about freeRASP data collection [here](https://github.com/talsec/Free-RASP-Community/tree/master#data-collection-processing-and-gdpr-compliance).
 
 Google Play [requires](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en) all app publishers to declare how they collect and handle user data for the apps they publish on Google Play. They should inform users properly of the data collected by the apps and how the data is shared and processed. Therefore, Google will reject the apps which do not comply with the policy.
 
@@ -130,7 +130,7 @@ Due to FlutterFlow's limitations, the current implementation of freeRASP for Flu
 
 ### Mobile support only
 
-Currently, freeRASP supports only Android and iOS. When running the application in the FlutterFlow web client, freeRASP won't start.
+Currently, freeRASP supports only Android and iOS. When running the application in the FlutterFlow web client, freeRASP will not be initialized.
 
 ### [Android] Minimal SDK level
 
