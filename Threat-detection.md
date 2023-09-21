@@ -24,6 +24,11 @@ case "privilegedAccess":
 privilegedAccess: () => {
     // Place your reaction here
 }
+
+// Capacitor root and jailbreak detection
+privilegedAccess: () => {
+    // Place your reaction here
+}
 ```
 Rooting/jailbreaking is a technique of acquiring privileged control over the operating system of an Android/iOS device. While most users root their devices to overcome the limitations put on the devices by the manufacturers, it also enables those with malicious intent to abuse privileged access and steal sensitive information. Many different attack vectors require privileged access to be performed. Tools such as Magisk or Shadow can hide the privileged access and are often used by attackers. 
 
@@ -56,6 +61,11 @@ case "simulator":
 simulator: () => {
     // Place your reaction here
 }
+
+// Capacitor emulator and simulator detection
+simulator: () => {
+    // Place your reaction here
+}
 ```
 Running an application inside an emulator/simulator allows an attacker to hook or trace program execution. For applications running inside an emulator, it is easy to inspect the system's state, reset it to a saved image, or monitor how the app operates. Keep in mind that not every emulator/simulator usage means an ongoing potential threat for the application.
 
@@ -84,6 +94,11 @@ case "hooks":
 hooks: () => {
     // Place your reaction here
 }
+
+// Capacitor hook and runtime manipulation detection
+hooks: () => {
+    // Place your reaction here
+}
 ```
 The application can be analysed or modified even though its source code has not been changed, applying a technique known as hooking. This technique can be used to intercept system or application calls and then modify them. An attacker can exploit this by inserting new (often malicious) code or by altering existing one to obtain personal client data. The most well-known hooking frameworks are Frida, Xposed, or Cydia Substrate.
 
@@ -109,6 +124,11 @@ case "appIntegrity":
     break;
 
 // React Native tampering and signature detection
+appIntegrity: () => {
+    // Place your reaction here
+}
+
+// Capacitor tampering and signature detection
 appIntegrity: () => {
     // Place your reaction here
 }
@@ -143,6 +163,11 @@ case "debug":
 debug: () => {
     // Place your reaction here 
 }
+
+// Capacitor
+debug: () => {
+    // Place your reaction here 
+}
 ```
 While most developers use debuggers to trace the flow of their program during its execution same tool can be attached to an application in an attempt to reverse engineer, check memory values, and steal confidential information. This method looks for specific flags to determine whether the debugger is active and offers the option to disable it.
 
@@ -167,6 +192,11 @@ case "unofficialStore":
     break;
 
 // React Native untrusted installation source and unofficial store detection
+unofficialStore: () => {
+    // Place your reaction here
+}
+
+// Capacitor untrusted installation source and unofficial store detection
 unofficialStore: () => {
     // Place your reaction here
 }
@@ -216,6 +246,17 @@ deviceBinding: () => {
 deviceID: () => {  // iOS only
     // Place your reaction here 
 }
+
+// Capacitor 
+// device binding and device change detection
+deviceBinding: () => {
+    // Place your reaction here
+}
+
+// deviceID
+deviceID: () => {  // iOS only
+    // Place your reaction here 
+}
 ```
 Device binding is attaching an application instance to a particular mobile device. This method detects a transfer of an application instance to another device. A new install of the application (e.g. in case of buying a new device and transfer the apps) is not detected.
 
@@ -240,6 +281,11 @@ case 'obfuscationIssues': // Android only
     break;
 
 // React Native
+obfuscationIssues: () => {
+    // Place your reaction here
+},
+
+// Capacitor
 obfuscationIssues: () => {
     // Place your reaction here
 },
@@ -273,6 +319,11 @@ case "secureHardwareNotAvailable":
 secureHardwareNotAvailable: () => {
     // Place your reaction here
 }
+
+// Capacitor HW backed keystore not available and missing secure enclave detection
+secureHardwareNotAvailable: () => {
+    // Place your reaction here
+}
 ```
 
 The Secure Enclave and the Android Keystore system make it very difficult to decrypt sensitive data without physical access to the device. In that order, these keys need to be stored securely. freeRASP checks if the keys reside inside secure hardware.
@@ -298,6 +349,11 @@ case "passcode":
     break;
 
 // React Native unlocked device and passcode detection
+passcode: () => {
+    // Place your reaction here
+}
+
+// Capacitor unlocked device and passcode detection
 passcode: () => {
     // Place your reaction here
 }
