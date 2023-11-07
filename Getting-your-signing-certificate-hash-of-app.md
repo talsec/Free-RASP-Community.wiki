@@ -12,7 +12,7 @@ Using apksigner:
 apksigner verify --print-certs myApplication.apk
 ```
 
-With Play App Signing, Google manages and protects your app's signing key for you and uses it to sign your applications. SHA-256 fingerprint of the certificate can be found in Google Play Console > View App > Setup > App Signing > App Signing Key Certificate > SHA 256. 
+With Play App Signing, Google manages and protects your app's signing key for you and uses it to sign your applications. SHA-256 fingerprint of the certificate can be found in _Google Play Console > View App > Setup > App Signing > App Signing Key Certificate > SHA 256_. 
 
 You will end up with SHA-256 like this example: `88:8c:7f:02:d6:2e:ed:3a:53:bb:9c:a6:6b:82:5c:0d:78:a8:e5:b6:b2:11:28:bc:f5:ac:67:c8:e0:a3:7c:5a`
 
