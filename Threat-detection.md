@@ -16,9 +16,9 @@ case jailbreak
 onPrivilegedAccess: () => print("Privileged access")
 
 // Cordova root and jailbreak detection
-case "privilegedAccess":
+privilegedAccess: () => {
     // Place your reaction here
-    break;
+}
 
 // React Native root and jailbreak detection
 privilegedAccess: () => {
@@ -53,9 +53,9 @@ case simulator
 onSimulator: () => print("Simulator")
 
 // Cordova emulator and simulator detection
-case "simulator":
+simulator: () => {
     // Place your reaction here
-    break;
+}
 
 // React Native emulator and simulator detection
 simulator: () => {
@@ -86,9 +86,9 @@ case runtimeManipulation
 onHooks: () => print("Hooks")
 
 // Cordova hook and runtime manipulation detection
-case "hooks":
+hooks: () => {
     // Place your reaction here
-    break;
+}
 
 // React Native hook and runtime manipulation detection
 hooks: () => {
@@ -119,9 +119,9 @@ case signature
 onAppIntegrity: () => print("App integrity")
 
 // Cordova tampering and signature detection
-case "appIntegrity":
+appIntegrity: () => {
     // Place your reaction here
-    break;
+}
 
 // React Native tampering and signature detection
 appIntegrity: () => {
@@ -155,9 +155,9 @@ case debugger
 onDebug: () => print("Debugging")
 
 // Cordova
-case "debug":
+debug: () => {
     // Place your reaction here 
-    break;
+}
 
 // React Native
 debug: () => {
@@ -187,10 +187,19 @@ case unofficialStore
 onUnofficialStore: () => print("Unofficial store")
 
 // Cordova 
-case "unofficialStore": ...
+unofficialStore: () => {
+    // Place your reaction here 
+}
 
-// React Native and Capacitor
-unofficialStore: () => {...}
+// React Native
+unofficialStore: () => {
+    // Place your reaction here 
+}
+
+// Capacitor
+unofficialStore: () => {
+    // Place your reaction here 
+}
 ```
 Users can share a copy of the application on unofficial stores or various pirate forums. While some users download these copies to avoid paying for the product, they can include unknown and possibly dangerous modifications. Verifying an official installation consequently protects both the users and the owner. This reaction is also triggered, if you install the application through alternative ways like unofficial store or Xcode build. 
 
@@ -251,14 +260,14 @@ onDeviceID: () => print("Device ID")  // iOS only
 
 // Cordova 
 // device binding and device change detection
-case "deviceBinding":
+deviceBinding: () => {
     // Place your reaction here
-    break;
+}
 
 // device ID 
-case "deviceID":  // iOS only
+deviceID: () => {  // iOS only
     // Place your reaction here 
-    break;
+}
 
 // React Native 
 // device binding and device change detection
@@ -300,9 +309,9 @@ override fun onObfuscationIssuesDetected() {
 onObfuscationIssues: () => print("Obfuscation issues")
 
 // Cordova
-case 'obfuscationIssues': // Android only
-    // TODO place your reaction here
-    break;
+obfuscationIssues: () => {
+    // Place your reaction here
+},
 
 // React Native
 obfuscationIssues: () => {
@@ -335,9 +344,9 @@ case missingSecureEnclave
 onSecureHardwareNotAvailable: () => print("Secure hardware not available")
 
 // Cordova HW backed keystore not available and missing secure enclave detection
-case "secureHardwareNotAvailable":
+secureHardwareNotAvailable: () => {
     // Place your reaction here
-    break;
+}
 
 // React Native HW backed keystore not available and missing secure enclave detection
 secureHardwareNotAvailable: () => {
@@ -368,9 +377,9 @@ case passcode
 onPasscode: () => print("Passcode not set")
 
 // Cordova unlocked device and passcode detection
-case "passcode": 
+passcode: () => {
     // Place your reaction here
-    break;
+}
 
 // React Native unlocked device and passcode detection
 passcode: () => {
