@@ -1,5 +1,3 @@
-# Callback Delay, Telemetry Impact, and Threat Scanning Completion Status
-
 We would like to reflect a few performance and telemetry related topics that emerge occasionally.
 
 **Common Questions**:
