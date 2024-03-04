@@ -93,6 +93,7 @@ You can check the latest version for each freeRASP submodule:
 * [Flutter](https://github.com/talsec/Free-RASP-Flutter/releases/latest)
 * [React Native](https://github.com/talsec/Free-RASP-ReactNative/releases/latest)
 * [Cordova](https://github.com/talsec/Free-RASP-Cordova/releases/latest)
+* [Capacitor] (https://github.com/talsec/Free-RASP-Capacitor/releases/latest)
 
 ### :ballot_box_with_check: The issue you encountered is not solved.
 Someone may have already solved the problem you are currently experiencing. You can check out all closed issues and look for the similarities. If your problem is new, feel free to open up a new issue in a corresponding repository:
@@ -101,5 +102,6 @@ Someone may have already solved the problem you are currently experiencing. You 
 * [Flutter](https://github.com/talsec/Free-RASP-Flutter/issues)
 * [React Native](https://github.com/talsec/Free-RASP-ReactNative/issues)
 * [Cordova](https://github.com/talsec/Free-RASP-Cordova/issues)
+* [Capacitor] (https://github.com/talsec/Free-RASP-Capacitor/issues)
 
 Or [send us an email](mailto:info@talsec.app), as our team is always ready to help.
