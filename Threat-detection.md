@@ -293,7 +293,7 @@ deviceID: () => {  // iOS only
 ```
 Device binding is attaching an application instance to a particular mobile device. This method detects a transfer of an application instance to another device. A new install of the application (e.g. in case of buying a new device and transfer the apps) is not detected.
 
-The **deviceID** detects, whether the [device identifier]((https://developer.apple.com/documentation/uikit/uidevice/1620059-identifierforvendor) has been changed. It is triggered after reinstallation of the application if there are none other applications from the same vendor installed. The value can also change when installing test builds using Xcode or when installing an app on a device using ad-hoc distribution.
+The **deviceID** detects, whether the [device identifier](https://developer.apple.com/documentation/uikit/uidevice/1620059-identifierforvendor) has been changed. It is triggered after reinstallation of the application if there are none other applications from the same vendor installed. The value can also change when installing test builds using Xcode or when installing an app on a device using ad-hoc distribution.
 
 **Recommended action:** Log the event on your BE and react to it if you need to have an instance attached to a particular mobile device (e.g., activation scenarios), otherwise ignore it.
 
