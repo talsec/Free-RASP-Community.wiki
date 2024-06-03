@@ -32,7 +32,7 @@ privilegedAccess: () => {
 ```
 Rooting/jailbreaking is a technique of acquiring privileged control over the operating system of an Android/iOS device. While most users root their devices to overcome the limitations put on the devices by the manufacturers, it also enables those with malicious intent to abuse privileged access and steal sensitive information. Many different attack vectors require privileged access to be performed. Tools such as Magisk or Shadow can hide the privileged access and are often used by attackers. 
 
-freeRASP uses various checks to detect whether the device is rooted or jailbroken. It detects not only rooted/jailbroken devices but also looks for the presence of their hiders (e.g., Magisk, Shad0w). 
+FreeRASP uses various checks to detect whether the device is rooted or jailbroken. It detects not only rooted/jailbroken devices but also looks for the presence of their hiders (e.g., Magisk, Shad0w). 
 
 From our data, around 0.5% - 1% of devices have traces of rooting and jailbreaking. Keep that in mind when choosing the appropriate reaction type.
 
@@ -135,7 +135,7 @@ appIntegrity: () => {
 ```
 Every application can be easily modified and then resigned by an attacker. This process is known as application repackaging. There may be many reasons for application repackaging, whether it's adding new code, removing app protections, or bypassing app licensing. A modified/tampered application is often distributed using third-party stores or other side channels. 
 
-freeRASP uses various checks to detect whether the application was tampered (e.g., changed package name, signing hash).
+FreeRASP uses various checks to detect whether the application was tampered (e.g., changed package name, signing hash).
 
 Make sure, that you have integrated freeRASP correctly (e.g., signing certificate hash), otherwise this check might be triggered very often.
 
@@ -359,7 +359,7 @@ secureHardwareNotAvailable: () => {
 }
 ```
 
-The Secure Enclave and the Android Keystore system make it very difficult to decrypt sensitive data without physical access to the device. In that order, these keys need to be stored securely. freeRASP checks if the keys reside inside secure hardware.
+The Secure Enclave and the Android Keystore system make it very difficult to decrypt sensitive data without physical access to the device. In that order, these keys need to be stored securely. FreeRASP checks if the keys reside inside secure hardware.
 
 **Recommended action:** Ignore the callback or log the event to your BE.
 
@@ -391,7 +391,7 @@ passcode: () => {
     // Place your reaction here
 }
 ```
-Saving any sensitive data on a device without a lock / passcode makes them more prone to theft. With no user authentification device can be accessed and modified with minimal effort. freeRASP checks if the device is secured with any type of lock.
+Saving any sensitive data on a device without a lock / passcode makes them more prone to theft. With no user authentification device can be accessed and modified with minimal effort. FreeRASP checks if the device is secured with any type of lock.
 
 **Recommended action:** Log the event on your BE or react to it if you need users to have a screen lock set up, otherwise ignore it.
 
@@ -423,7 +423,7 @@ systemVPN: () => {
     // Place your reaction here
 }
 ```
-Detecting a running VPN service on mobile devices is critical for security-sensitive applications, as it can indicate potential privacy and security risks. VPNs can obscure the user’s actual IP address and route data through servers potentially under external control, which might interfere with geographical restrictions and bypass network security settings intended to protect data integrity and confidentiality. Such anonymising features could be exploited to mask illicit activities, evade compliance controls, or access services from unauthorised regions. freeRASP checks whether the system VPN is enabled.
+Detecting a running VPN service on mobile devices is critical for security-sensitive applications, as it can indicate potential privacy and security risks. VPNs can obscure the user’s actual IP address and route data through servers potentially under external control, which might interfere with geographical restrictions and bypass network security settings intended to protect data integrity and confidentiality. Such anonymising features could be exploited to mask illicit activities, evade compliance controls, or access services from unauthorised regions. FreeRASP checks whether the system VPN is enabled.
 
 **Recommended action:** Log the event on your BE
 
@@ -452,6 +452,6 @@ devMode: () => {
     // Place your reaction here
 }
 ```
-Android developer mode allows deeper system access and debugging capabilities that can bypass app security measures. Developer mode can enable settings that facilitate the installation of uncertified applications and the execution of potentially harmful code, posing significant risks to data integrity and app functionality. freeRASP detects whether the developer mode is enabled.
+Android developer mode allows deeper system access and debugging capabilities that can bypass app security measures. Developer mode can enable settings that facilitate the installation of uncertified applications and the execution of potentially harmful code, posing significant risks to data integrity and app functionality. FreeRASP detects whether the developer mode is enabled.
 
 **Recommended action:** Log the event on your BE
