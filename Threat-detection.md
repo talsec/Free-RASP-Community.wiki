@@ -394,3 +394,64 @@ passcode: () => {
 Saving any sensitive data on a device without a lock / passcode makes them more prone to theft. With no user authentification device can be accessed and modified with minimal effort. freeRASP checks if the device is secured with any type of lock.
 
 **Recommended action:** Log the event on your BE or react to it if you need users to have a screen lock set up, otherwise ignore it.
+
+## System VPN
+```dart
+// Android system VPN detection
+override fun onSystemVPNDetected() {
+    TODO("Not yet implemented")
+}
+
+// iOS system VPN detection
+case systemVPN
+
+// Flutter system VPN detection
+onSystemVPN: () => print("System VPN detected")
+
+// Cordova system VPN detection
+systemVPN: () => {
+    // Place your reaction here
+}
+
+// React Native system VPN detection
+systemVPN: () => {
+    // Place your reaction here
+}
+
+// Capacitor system VPN detection
+systemVPN: () => {
+    // Place your reaction here
+}
+```
+Detecting a running VPN service on mobile devices is critical for security-sensitive applications, as it can indicate potential privacy and security risks. VPNs can obscure the user’s actual IP address and route data through servers potentially under external control, which might interfere with geographical restrictions and bypass network security settings intended to protect data integrity and confidentiality. Such anonymising features could be exploited to mask illicit activities, evade compliance controls, or access services from unauthorised regions. Talsec checks whether the system VPN is enabled.
+
+**Recommended action:** Log the event on your BE
+
+## Developer Mode _(Android devices only)_
+```dart
+// Android Developer mode detection
+override fun onDeveloperModeDetected() {
+    TODO("Not yet implemented")
+}
+
+// Flutter Developer mode detection
+onDevMode: () => print("Developer mode detected")
+
+// Cordova Developer mode detection
+devMode: () => {
+    // Place your reaction here
+}
+
+// React Native Developer mode detection
+devMode: () => {
+    // Place your reaction here
+}
+
+// Capacitor Developer mode detection
+devMode: () => {
+    // Place your reaction here
+}
+```
+Android developer mode allows deeper system access and debugging capabilities that can bypass app security measures. Developer mode can enable settings that facilitate the installation of uncertified applications and the execution of potentially harmful code, posing significant risks to data integrity and app functionality. Talsec detects whether the developer mode is enabled.
+
+**Recommended action:** Log the event on your BE
